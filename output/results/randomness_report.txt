@@ -1,0 +1,63 @@
+MARK SIX — COMPREHENSIVE RANDOMNESS TEST SUITE
+==================================================
+Analysis period: 2003-2025  |  n = 3216 draws  |  Pool: 1-49
+
+═══ A. Ball Frequency Chi-Square (2003-2025, 1-49 pool) ═══
+  n_draws=3216,  expected per ball=393.8,  sigma=18.6
+  chi2(df=48) = 47.436,  p = 0.4959
+  Result: CANNOT reject uniformity
+  Balls outside 3-sigma: None
+
+─── G. Per-5-Year Chi-Square ───
+  2003-2007: n=718, chi2=62.37, p=0.0795  OK
+  2008-2012: n=761, chi2=44.10, p=0.6334  OK
+  2013-2017: n=760, chi2=36.03, p=0.8983  OK
+  2018-2025: n=977, chi2=52.64, p=0.2992  OK
+  → Chart: R_A_ball_frequency.png
+
+═══ B. Runs Test ═══
+  Ball-sum (above/below median): z=0.849, p=0.3957  Random
+  Odd-count (>=3 / <3):          z=0.406, p=0.6851  Random
+  High-count (>=3 / <3):         z=0.717, p=0.4733  Random
+  Ball  7 drawn/not-drawn:          z=1.023, p=0.3062  Random
+  Ball 30 drawn/not-drawn:          z=1.227, p=0.2197  Random
+  Ball 48 drawn/not-drawn:          z=-0.448, p=0.6542  Random
+  → Chart: R_B_runs_test.png
+
+═══ C. Autocorrelation / Ljung-Box Test ═══
+  Ball sum          : LB(10) p=0.7060,  LB(20) p=0.8155  Independent
+  Odd count         : LB(10) p=0.3298,  LB(20) p=0.0367  Independent
+  High count        : LB(10) p=0.4114,  LB(20) p=0.4980  Independent
+  Consecutive       : LB(10) p=0.2834,  LB(20) p=0.4960  Independent
+  → Chart: R_C_autocorrelation.png
+
+═══ D. Odd/Even and High/Low Ratio ═══
+  Odd count (25 odd balls in 1-49)
+    Observed mean=3.027, Expected mean=3.061
+    vs Hypergeometric: chi2=2.991, p=0.5593  OK
+    vs Binomial:       chi2=24.417, p=0.0001  REJECT (expected - Binomial over-estimates variance)
+  High count (25 high balls, 25-49)
+    Observed mean=3.041, Expected mean=3.061
+    vs Hypergeometric: chi2=9.201, p=0.0563  OK
+    vs Binomial:       chi2=27.305, p=0.0000  REJECT (expected - Binomial over-estimates variance)
+  → Chart: R_D_ratio_tests.png
+
+═══ E. Gap Distribution Test (Geometric) ═══
+  Per-ball KS test against Geometric(p=6/49):
+  Balls with p < 0.05: 49 / 49  (expected under H0: 2.5)
+  Pooled KS (all balls): ks=0.1224, p=0.0000  NOT geometric (likely due to high power with large n)
+  Observed mean gap=8.15,  Expected (geom, 1/p)=8.17  [diff = -0.02]
+  → Chart: R_E_gap_distribution.png
+
+═══ F. Structural Break Tests ═══
+  CUSUM test (ball-sum series): boundary breached = False
+  Max |CUSUM| = 0.596,  Max boundary = 1.896
+  Chow tests at breakpoints:
+    2007: mean t-test p=0.8495,  variance Levene p=0.5792  No break
+    2010: mean t-test p=0.5494,  variance Levene p=0.7100  No break
+    2013: mean t-test p=0.4199,  variance Levene p=0.7083  No break
+    2016: mean t-test p=0.8497,  variance Levene p=0.8194  No break
+    2020: mean t-test p=0.9992,  variance Levene p=0.2417  No break
+  → Chart: R_F_structural_breaks.png
+
+  → Summary chart: R_summary.png

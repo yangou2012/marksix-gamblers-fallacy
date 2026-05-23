@@ -1,0 +1,9 @@
+=== ROBUSTNESS CHECKS ===
+
+1. Placebo test: real b1=-0.01575, placebo mean=-0.00020, perm p=0.0040
+2. Snowball/Non-Snowball: see console output
+3. Alternative DVs: see console output
+4. Rolling regression: trend saved to 07_rolling_regression.png
+
+Rolling b1 range: [-0.04706, 0.00059]
+Fraction of rolling windows with b1 < 0: 95%

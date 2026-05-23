@@ -1,0 +1,88 @@
+MARK SIX GAMBLER'S FALLACY ANALYSIS — RESULTS SUMMARY
+======================================================
+
+DATA
+----
+Source:      icelam/mark-six-data-visualization (GitHub)
+Original:    Hong Kong Jockey Club official records
+Coverage:    4,288 draws, 1993-01-05 to 2025-12-28
+Analysis:    2,003-2025 (stable 1-49 pool + prize data), n=3,206 draws
+
+NOTE ON EDA FINDING
+-------------------
+Chi-square test for uniform ball frequency REJECTED uniformity overall (χ²=107.46, p<0.001).
+Investigation revealed Mark Six used a SMALLER number pool historically:
+  1993-1995: balls 1-45
+  1996-2001: balls 1-47
+  2002+    : balls 1-49
+Per-period chi-square tests show:
+  2003-2015: χ²=54.51, p=0.241 (cannot reject uniformity) ✓
+  2016-2025: χ²=71.48, p=0.016 (mild deviation — no balls outside 3σ; may reflect noise)
+Ball sum distribution is normal (KS p=0.165) — consistent with genuine randomness.
+
+MAIN REGRESSION RESULTS (Draw-level OLS, HC3 SE, 2003-2025, n=3,206)
+-----------------------------------------------------------------------
+DV: log(Tier-7 winners) - log(total investment)
+Key predictor: overlap_k = # winning balls at t also drawn k draws ago
+
+  Lag 1: β = -0.0158  (SE=0.0057, p=0.006**)  ← GAMBLER'S FALLACY
+  Lag 2: β = -0.0112  (SE=0.0057, p=0.049*)   ← persists 2 draws
+  Lag 3: β = +0.0052  (SE=0.0058, p=0.372)    ns
+  Lag 4: β = +0.0123  (SE=0.0059, p=0.037*)   ← possible rebound
+  Lag 5: β = +0.0122  (SE=0.0060, p=0.041*)
+  Lag 6: β = +0.0116  (SE=0.0058, p=0.046*)
+  Lag 7-8: ns
+  Lag 9: β = +0.0126  (SE=0.0057, p=0.028*)
+  Lag 10: β = +0.0153 (SE=0.0057, p=0.007**)
+
+INTERPRETATION
+--------------
+Each additional winning ball that appeared in the PREVIOUS draw reduces
+normalized tier-7 winners by ~1.6% (exp(-0.0158)-1 ≈ -1.57%).
+At average overlap (~0.74 balls/draw), the expected suppression per draw
+is ~1.2% of normalised tier-7 winners.
+
+The positive coefficients at lags 4-6 and 9-10 suggest a "rebound":
+players may OVER-bet on balls that were drawn 4-6 draws ago, perhaps
+as the "due number" intuition kicks in after a short cooling-off period.
+
+SUB-PERIOD ANALYSIS (Learning over Time)
+-----------------------------------------
+  2003-2013: β₁ = -0.0199  (SE=0.0079, p=0.012*)
+  2014-2025: β₁ = -0.0246  (SE=0.0051, p<0.001***)
+
+The gambler's fallacy has NOT diminished over time.
+The lag-1 effect is ~23% larger in 2014-2025 than 2003-2013, suggesting
+the bias may have INTENSIFIED (or become more concentrated at lag-1).
+
+ROBUSTNESS CHECKS
+-----------------
+1. Placebo (500 permutations): permutation p = 0.004
+   Real β₁ at 0.4th percentile of null distribution.
+
+2. Non-snowball draws only (n=3,063): β₁ = -0.0150 (p=0.010*)
+   Results hold without the confounding snowball effect.
+
+3. Alternative DV — log(p7u) with log(inv) as regressor: β₁ = -0.0154 (p=0.007**)
+   Results unchanged with different normalisation.
+
+4. Tier-6 winners as DV: β₁ = -0.0184 (p=0.008**)
+   Consistent across prize tiers.
+
+5. Rolling 3-year regression:
+   β₁ < 0 in 95% of rolling windows (20 out of 21).
+   Effect stable across the entire 2003-2025 period.
+
+CONCLUSION
+----------
+Strong, robust evidence of the gambler's fallacy in Hong Kong Mark Six:
+players systematically under-bet on recently drawn numbers, reducing
+tier-7 prize winners by ~1.6% per overlapping ball with the previous draw.
+This effect persists over two consecutive draws and shows no sign of
+diminishing over a 22-year observation window, suggesting the bias is
+not easily corrected by experience alone.
+
+The pattern is consistent with Clotfelter & Cook (1993) and Terrell (1994)
+and extends their findings to a major Asian lottery market with long-run data.
+
+*** p<0.001, ** p<0.01, * p<0.05
